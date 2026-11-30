@@ -3,11 +3,11 @@ export const landingConfig = {
   title: "ABC de Pensiones IMSS | Cordelia",
   description: "Conoce lo esencial sobre las pensiones del IMSS con Cordelia.",
   assetPath: "/cordelia-landings/abc-pensiones-imss",
-  whatsappGroupUrl: "https://chat.whatsapp.com/JFLTTrfVqIxCYuH8noreCf?s=cl&p=a&iam=2",
+  whatsappGroupUrl: "https://chat.whatsapp.com/L7XCZrg4bm23Pr5Fmn7p7F",
   session: {
     title: "El ABC de las Pensiones IMSS",
     presenter: "Norma Tovar",
-    date: "Martes 24 de noviembre de 2026",
+    date: "Lunes 07 de diciembre de 2026",
     time: "11:00 a. m. (hora CDMX)",
   },
 } as const;

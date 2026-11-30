@@ -32,10 +32,10 @@ export function ActiveCampaignAbcPensionesForm() {
 
   return (
     <div ref={hostRef} onSubmitCapture={handleSubmitCapture}>
-      <div className="_form_396" />
+      <div className="_form_410" />
       <Script
-        id="activecampaign-form-396"
-        src="https://cefincapacitacion.activehosted.com/f/embed.php?id=396"
+        id="activecampaign-form-410"
+        src="https://cefincapacitacion.activehosted.com/f/embed.php?id=410"
         strategy="afterInteractive"
         charSet="utf-8"
       />
