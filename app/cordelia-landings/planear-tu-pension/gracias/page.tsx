@@ -1,0 +1,13 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { initializeMetaPixel, trackMetaCustomEventImmediate, trackMetaEvent } from "@/lib/tracking/meta-pixel";
+import { landingConfig } from "../config";
+import { consumeRegistrationConfirmation, trackConfirmedLead } from "../registration-adapter";
+
+export default function GraciasPage() {
+  const trackedRef = useRef(false);
+  useEffect(() => { if (trackedRef.current) return; trackedRef.current = true; initializeMetaPixel(undefined, { trackPageView: false }); trackMetaEvent("PageView"); if (new URLSearchParams(window.location.search).get("ac_success") !== "1") return; const id = consumeRegistrationConfirmation(); if (id) trackConfirmedLead(id); }, []);
+  const groupUrl = landingConfig.whatsappGroupUrl;
+  return <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#102820] p-6 text-center text-white"><div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0,#39715b_0,transparent_45%)]" /><section className="relative mx-auto max-w-2xl"><p className="text-2xl font-black">CORDELIA</p><p className="text-xs font-medium tracking-[.18em] text-[#d7e2d7]">PENSIONES Y ENTRENAMIENTO</p><div className="mx-auto mt-9 grid h-20 w-20 place-items-center rounded-full border-2 border-[#f4c56e] bg-white/10 text-4xl">✓</div><p className="mt-6 font-bold tracking-[.18em] text-[#f4c56e]">CASI TERMINAS</p><h1 className="mt-3 text-4xl font-black leading-tight sm:text-5xl">Tu registro aún no está completo.</h1><p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-[#e5eee6]">Ya recibimos tus datos. Para asegurar tu lugar y recibir el acceso a la clase, recordatorios y materiales, falta un último paso: <strong>unirte al grupo de WhatsApp.</strong></p>{groupUrl ? <a href={groupUrl} target="_blank" rel="noreferrer" onClick={() => trackMetaCustomEventImmediate("JoinGroupIntent", { content_name: `${landingConfig.session.title} | Grupo de WhatsApp`, landing_slug: landingConfig.name, destination: "whatsapp_group", status: "clicked" })} className="mt-8 inline-block w-full rounded-full bg-[#d99b32] px-8 py-5 text-lg font-black text-[#102820] shadow-lg transition hover:bg-[#efb247]">UNIRME AL GRUPO DE WHATSAPP</a> : <p className="mt-8 rounded-2xl bg-white/10 p-5 text-sm text-[#e5eee6]">El enlace al grupo de WhatsApp se agregará antes de publicar.</p>}<div className="mx-auto mt-8 rounded-2xl border border-white/15 bg-white/10 p-5 text-left"><p className="font-bold text-[#f4c56e]">Tu clase gratuita</p><p className="mt-2 text-xl font-extrabold">{landingConfig.session.date}</p><p className="text-[#e5eee6]">{landingConfig.session.time} · En vivo y en línea</p></div></section></main>;
+}
