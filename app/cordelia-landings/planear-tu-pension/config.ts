@@ -4,7 +4,7 @@ export const landingConfig = {
   description:
     "Clase gratuita para entender cómo construir un retiro privado, paso a paso.",
   activeCampaignFormId: 416,
-  whatsappGroupUrl: null as string | null,
+  whatsappGroupUrl: "https://chat.whatsapp.com/KeB7tkKXsBpFhnortry2xi",
   session: {
     title: "Empieza a planear tu pensión",
     date: "Martes 08 de diciembre de 2026",
