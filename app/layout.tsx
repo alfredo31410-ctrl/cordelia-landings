@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { UTMTracking } from "@/components/tracking/UTMTracking";
-import { VkDigitalPixel } from "@/components/tracking/VkDigitalPixel";
 
 export const metadata: Metadata = {
   title: "Cordelia",
@@ -13,7 +12,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="es">
       <body>
         <UTMTracking />
-        <VkDigitalPixel />
         {children}
       </body>
     </html>
